@@ -1,0 +1,12 @@
+{
+    "valid": true,
+    "puzzles_validated": 1000,
+    "total_instructions": 1463477,
+    "maximum_instructions": 2841,
+    "minimum_instructions": 2,
+    "algorithm": "binary_decomposition",
+    "elapsed_seconds": 4.298,
+    "baseline_instructions": 1490379,
+    "instructions_saved": 26902,
+    "reduction_percentage": 1.805
+}
