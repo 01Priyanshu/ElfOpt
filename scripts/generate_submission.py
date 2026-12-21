@@ -7,7 +7,11 @@ from pathlib import Path
 
 from elfopt.binary_solver import solve_binary
 from elfopt.radix_solver import solve_radix
-from elfopt.portfolio import solve_portfolio, DEFAULT_BASES
+from elfopt.portfolio import (
+    solve_portfolio,
+    solve_smart_portfolio,
+    DEFAULT_BASES
+)
 from elfopt.puzzles import load_puzzles
 from elfopt.validator import (
     validate_program,
@@ -74,7 +78,12 @@ def main():
 
     parser.add_argument(
         "--algorithm",
-        choices=["binary", "radix", "portfolio"],
+        choices=[
+            "binary",
+            "radix",
+            "portfolio",
+            "smart"
+        ],
         default="binary"
     )
 
@@ -92,13 +101,22 @@ def main():
     if args.algorithm == "radix":
 
         if not 2 <= args.base <= 40:
-            parser.error("Radix base must be between 2 and 40")
+            parser.error(
+                "Radix base must be between 2 and 40"
+            )
 
-        solver = partial(solve_radix, base=args.base)
+        solver = partial(
+            solve_radix,
+            base=args.base
+        )
 
     elif args.algorithm == "portfolio":
 
         solver = solve_portfolio
+
+    elif args.algorithm == "smart":
+
+        solver = solve_smart_portfolio
 
     else:
 
@@ -119,12 +137,21 @@ def main():
 
     if args.algorithm == "portfolio":
         result["candidate_bases"] = list(DEFAULT_BASES)
+
         result["candidates_per_puzzle"] = (
             len(DEFAULT_BASES) + 1
         )
 
+    if args.algorithm == "smart":
+        result["candidate_bases"] = list(DEFAULT_BASES)
+
+        result["candidates_per_puzzle"] = (
+            2 * len(DEFAULT_BASES) + 1
+        )
+
     # Compare against the baseline submission.
     if args.baseline:
+
         baseline = validate_submission(
             puzzles,
             args.baseline
@@ -147,10 +174,12 @@ def main():
 
     # Save the benchmark report.
     if args.report:
+
         report_path = Path(args.report)
 
         report_path.parent.mkdir(
-            parents=True, exist_ok=True
+            parents=True,
+            exist_ok=True
         )
 
         report_path.write_text(

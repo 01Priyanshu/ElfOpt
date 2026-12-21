@@ -20,28 +20,13 @@ class PortfolioResult:
 
 def select_best_program(
     puzzle: Puzzle,
-    bases: tuple[int, ...] = DEFAULT_BASES
+    bases: tuple[int, ...] = DEFAULT_BASES,
+    include_shortcuts: bool = False
 ) -> PortfolioResult:
-    """Evaluate candidate strategies and select the shortest."""
 
     candidates = []
 
-    binary_program = solve_binary(puzzle)
-
-    binary_score = validate_program(
-        puzzle,
-        binary_program
-    )
-
-    candidates.append((
-        "binary",
-        binary_program,
-        binary_score
-    ))
-
-    for base in bases:
-
-        program = solve_radix(puzzle, base)
+    def evaluate(strategy, program):
 
         score = validate_program(
             puzzle,
@@ -49,10 +34,30 @@ def select_best_program(
         )
 
         candidates.append((
-            f"radix_{base}",
+            strategy,
             program,
             score
         ))
+
+    evaluate("binary", solve_binary(puzzle))
+
+    for base in bases:
+
+        evaluate(
+            f"radix_{base}",
+            solve_radix(puzzle, base)
+        )
+
+        if include_shortcuts:
+
+            evaluate(
+                f"radix_{base}_smart",
+                solve_radix(
+                    puzzle,
+                    base,
+                    shortcuts=True
+                )
+            )
 
     best_strategy, best_program, best_score = min(
         candidates,
@@ -69,6 +74,11 @@ def select_best_program(
 
 
 def solve_portfolio(puzzle: Puzzle) -> list:
-    """Return the shortest validated candidate program."""
-
     return select_best_program(puzzle).program
+
+
+def solve_smart_portfolio(puzzle: Puzzle) -> list:
+    return select_best_program(
+        puzzle,
+        include_shortcuts=True
+    ).program

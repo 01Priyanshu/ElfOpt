@@ -1,0 +1,23 @@
+{
+    "valid": true,
+    "puzzles_validated": 1000,
+    "total_instructions": 356478,
+    "maximum_instructions": 695,
+    "minimum_instructions": 2,
+    "elapsed_seconds": 109.048,
+    "algorithm": "smart",
+    "candidate_bases": [
+        4,
+        8,
+        12,
+        16,
+        24,
+        32,
+        36,
+        40
+    ],
+    "candidates_per_puzzle": 17,
+    "baseline_instructions": 1490379,
+    "instructions_saved": 1133901,
+    "reduction_percentage": 76.0814
+}
