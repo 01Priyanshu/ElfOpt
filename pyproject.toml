@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elfopt"
+version = "0.1.0"
+description = "Arithmetic program optimization engine for Kaggle Santa 2026"
+requires-python = ">=3.10"
+authors = [
+    {name = "Priyanshu Patra"}
+]
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["elfopt*"]
