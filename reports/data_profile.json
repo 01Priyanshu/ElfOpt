@@ -1,0 +1,38 @@
+{
+    "scored_puzzles": {
+        "puzzles": 1000,
+        "total_targets": 26902,
+        "average_targets": 26.9,
+        "min_targets": 1,
+        "max_targets": 32,
+        "average_starting_values": 3.51,
+        "maximum_target": 999940663716834356,
+        "maximum_value_limit": 999983866824517514,
+        "families": {}
+    },
+    "practice_puzzles": {
+        "puzzles": 200,
+        "total_targets": 5294,
+        "average_targets": 26.47,
+        "min_targets": 1,
+        "max_targets": 32,
+        "average_starting_values": 3.41,
+        "maximum_target": 998263746689377336,
+        "maximum_value_limit": 998748313126407437,
+        "families": {
+            "multiplicative": 40,
+            "mixed": 48,
+            "shared": 51,
+            "independent": 45,
+            "tiny": 16
+        }
+    },
+    "sample_submission": {
+        "programs": 1000,
+        "total_instructions": 1490379,
+        "average_instructions": 1490.38,
+        "minimum_instructions": 3,
+        "maximum_instructions": 2873,
+        "median_instructions": 1593.0
+    }
+}
