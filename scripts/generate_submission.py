@@ -7,6 +7,7 @@ from pathlib import Path
 
 from elfopt.binary_solver import solve_binary
 from elfopt.radix_solver import solve_radix
+from elfopt.portfolio import solve_portfolio, DEFAULT_BASES
 from elfopt.puzzles import load_puzzles
 from elfopt.validator import (
     validate_program,
@@ -51,7 +52,7 @@ def generate_submission(
     # Independently validate the serialized submission.
     result = validate_submission(puzzles, temporary_path)
 
-    # Finalize the submission only after successful validation.
+    # Finalize only after successful validation.
     temporary_path.replace(output_path)
 
     result["elapsed_seconds"] = round(
@@ -73,7 +74,7 @@ def main():
 
     parser.add_argument(
         "--algorithm",
-        choices=["binary", "radix"],
+        choices=["binary", "radix", "portfolio"],
         default="binary"
     )
 
@@ -95,9 +96,15 @@ def main():
 
         solver = partial(solve_radix, base=args.base)
 
+    elif args.algorithm == "portfolio":
+
+        solver = solve_portfolio
+
     else:
+
         solver = solve_binary
 
+    # Generate and validate the submission.
     result = generate_submission(
         puzzles,
         args.output,
@@ -106,10 +113,17 @@ def main():
 
     result["algorithm"] = args.algorithm
 
+    # Record algorithm-specific metadata.
     if args.algorithm == "radix":
         result["base"] = args.base
 
-    # Compare performance against a baseline submission.
+    if args.algorithm == "portfolio":
+        result["candidate_bases"] = list(DEFAULT_BASES)
+        result["candidates_per_puzzle"] = (
+            len(DEFAULT_BASES) + 1
+        )
+
+    # Compare against the baseline submission.
     if args.baseline:
         baseline = validate_submission(
             puzzles,

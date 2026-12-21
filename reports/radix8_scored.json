@@ -1,0 +1,13 @@
+{
+    "valid": true,
+    "puzzles_validated": 1000,
+    "total_instructions": 564941,
+    "maximum_instructions": 1116,
+    "minimum_instructions": 2,
+    "elapsed_seconds": 6.691,
+    "algorithm": "radix",
+    "base": 8,
+    "baseline_instructions": 1490379,
+    "instructions_saved": 925438,
+    "reduction_percentage": 62.0941
+}

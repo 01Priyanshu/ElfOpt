@@ -1,0 +1,20 @@
+{
+    "valid": true,
+    "puzzles_validated": 200,
+    "total_instructions": 74491,
+    "maximum_instructions": 706,
+    "minimum_instructions": 1,
+    "elapsed_seconds": 8.041,
+    "algorithm": "portfolio",
+    "candidate_bases": [
+        4,
+        8,
+        12,
+        16,
+        24,
+        32,
+        36,
+        40
+    ],
+    "candidates_per_puzzle": 9
+}
